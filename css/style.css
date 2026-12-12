@@ -115,4 +115,13 @@ button:hover {
   #cachorro {
     max-width: 500px; /* imagem ainda maior */
   }
+
+  a {
+  display: block;
+  margin-top: 10px;
+  color: #22c55e;
+  font-weight: bold;
+  text-decoration: none;
+}
+
 }

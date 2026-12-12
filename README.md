@@ -1,8 +1,13 @@
 # 🐶 Dog App - Consumo de API
 
-Aplicação web simples desenvolvida com **HTML, CSS e JavaScript**, com foco em **responsividade (mobile first)** e consumo de API pública.
+Aplicação web simples desenvolvida com HTML, CSS e JavaScript, seguindo o conceito mobile first e consumindo uma API pública.
 
-O app permite gerar imagens aleatórias de cachorros em tempo real utilizando a Dog CEO API.
+O app permite:
+
+Gerar imagens aleatórias de cachorros em tempo real, utilizando a Dog CEO API
+Localizar petshops próximos do usuário, usando geolocalização e integração com Google Maps
+
+Tudo isso em uma interface rápida, responsiva e intuitiva para dispositivos móveis.
 
 ---
 
@@ -29,9 +34,10 @@ O app permite gerar imagens aleatórias de cachorros em tempo real utilizando a 
 ## 🛠️ Tecnologias Utilizadas
 
 - HTML5  
-- CSS3 (Mobile First)  
-- JavaScript (ES6+)  
-- Fetch API  
+- CSS3
+- JavaScript (Vanilla)  
+- PWA (Progressive Web App)
+- API pública (Dog API)  
 
 ---
 
@@ -46,22 +52,33 @@ O app permite gerar imagens aleatórias de cachorros em tempo real utilizando a 
 
 ---
 
-## 📂 Estrutura do Projeto
-```
+#### 📁 Estrutura do Projeto
+
+```bash
 dog-app-api/
 │
-├── index.html
+├── index.html          # Estrutura principal da aplicação
+├── service-worker.js   # Service Worker (PWA / offline)
+├── manifest.json       # Configurações do PWA
+├── README.md           # Documentação do projeto
+│
 ├── css/
-│ └── style.css
+│   └── style.css       # Estilização da aplicação
+│
 ├── js/
-│ └── script.js
+│   └── script.js       # Lógica da aplicação (API de cachorros)
+│
+├── icons/
+│   ├── icon-192.png    # Ícone PWA (192x192)
+│   └── icon-512.png    # Ícone PWA (512x512)
 ```
+
 ---
 
 ## 🌐 Visualização Online
 
 🔗 **Acesse o projeto:**
-(https://dog-app-api-mv80069.netlify.app/)
+https://dog-app-pwa.netlify.app/
 
 ---
 
@@ -69,18 +86,19 @@ dog-app-api/
 
 1. O usuário clica no botão **"Gerar Cachorro"**  
 2. O JavaScript faz uma requisição para a API  
-3. A imagem retornada é exibida na tela  
+3. A imagem retornada é exibida na tela
+4. O usuário clica no botão **"Petshops próximos"** para buscar estabelecimentos na sua região  
 
 ---
 
 ## 📚 Objetivo do Projeto
 
-Este projeto foi desenvolvido como parte da disciplina **Coding: Mobile**, com o objetivo de:
-
-- Praticar consumo de APIs  
-- Trabalhar com JavaScript assíncrono  
-- Aplicar conceitos de responsividade  
-- Desenvolver interfaces simples para mobile  
+Este projeto foi desenvolvido como parte da disciplina **Coding: Mobile**, com base nos desafios propostos (Desafio I, II e III), com o objetivo de:
+- Praticar o consumo de APIs (requisições assíncronas com JavaScript)  
+- Trabalhar com JavaScript assíncrono (fetch/async/await)  
+- Aplicar conceitos de responsividade para dispositivos móveis 
+- Desenvolver uma aplicação web progressiva (PWA)
+- Criar interfaces simples, funcionais e focadas na experiência do usuário 
 
 ---
 

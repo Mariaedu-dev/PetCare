@@ -1,19 +1,39 @@
-<html>
-    <head>
-        <meta charset="UFT-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Dog App 🐶</title>
-        <link rel="stylesheet" href="css/style.css">
-    <head>
-    <body>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog App 🐶</title>
 
-        <img width="150px" alt="Dog App 🐶" src="https://static.vecteezy.com/ti/vetor-gratis/p1/20329361-cachorro-cabeca-animal-simbolo-jogos-cachorro-logotipo-elegante-elemento-para-marca-abstrato-icone-simbolos-vetor.jpg">
-        <h2>Dog App 🐶</h2>
-        <p>Clique no botão a seguir para gerar um cachorro</p>
-        <button onclick="getCachorro()">Gerar Cachorro</button>
-        <div id="cachorro"></div>
-        <script src="js/script.js"></script>
-        
-     <body>
-        
-<html>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+
+    <!-- FAVICON (resolve erro 404) -->
+    <link rel="icon" href="icons/img-192x192.png">
+</head>
+
+<body>
+
+    <img 
+        width="150px" 
+        alt="Dog App 🐶" 
+        src="https://static.vecteezy.com/ti/vetor-gratis/p1/20329361-cachorro-cabeca-animal-simbolo-jogos-cachorro-logotipo-elegante-elemento-para-marca-abstrato-icone-simbolos-vetor.jpg"
+    >
+    
+    <h2>Dog App 🐶</h2>
+    <p>Clique no botão a seguir para gerar um cachorro</p>
+
+    <button onclick="getCachorro()">Gerar Cachorro 🐶</button>
+    <button onclick="buscarPetshops()">Petshops próximos 🐾</button>
+
+    <div id="cachorro"></div>
+
+    <!-- JS -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
