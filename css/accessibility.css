@@ -1,0 +1,144 @@
+/* Preferências de leitura, temas e painel de acessibilidade. */
+:root {
+  --font-scale: 1;
+  font-size: calc(100% * var(--font-scale));
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14231c;
+  --surface: #1d3026;
+  --field: #17281f;
+  --ink: #edf5ed;
+  --muted: #bdcdc1;
+  --green: #a3d4ad;
+  --deep: #d0ead2;
+  --primary: #39754d;
+  --primary-hover: #2c633e;
+  --on-primary: #fff;
+  --border: #3e594a;
+  --field-border: #66836f;
+  --check-border: #8aa693;
+  --nav-active: #304b39;
+  --soft: #293f31;
+  --mint: #304c38;
+  --sand: #4d402a;
+  --rose: #533833;
+  --sand-ink: #f4d799;
+  --rose-ink: #ffbfb3;
+  --late: #ffbfb3;
+  --focus: #b9e6af;
+  --toast-bg: #e7f2e8;
+  --toast-ink: #18291e;
+  --shadow: 0 8px 28px #0002;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 30;
+  padding: 12px 18px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--focus);
+  border-radius: 10px;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+.access-trigger {
+  position: fixed;
+  right: 0;
+  top: 45%;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 52px;
+  border: 1px solid #ffffff50;
+  border-right: 0;
+  border-radius: 14px 0 0 14px;
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 4px 18px #0003;
+}
+.access-trigger:hover { background: var(--primary-hover); }
+.access-trigger svg { width: 28px; height: 28px; }
+
+.access-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(24rem, 100%);
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  border-radius: 20px 0 0 20px;
+  padding: 24px;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+.access-panel .dialog-heading { align-items: flex-start; }
+.access-intro, .access-hint { color: var(--muted); }
+.access-hint { font-size: .8125rem; margin-top: 10px; }
+.access-group {
+  min-width: 0;
+  padding: 16px 12px;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.access-group legend { font-weight: 750; padding: 0 6px; }
+.font-controls { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+.font-controls output { text-align: center; font-weight: 700; }
+.font-controls button { padding: 8px; }
+.font-controls button:disabled { cursor: not-allowed; }
+.theme-options { display: grid; gap: 8px; }
+.theme-options label { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; min-height: 44px; cursor: pointer; }
+.theme-options label:has(input:checked) { background: var(--nav-active); font-weight: 700; }
+.theme-options input { width: 20px; height: 20px; min-height: 0; flex-shrink: 0; accent-color: var(--primary); }
+
+/* Reflow: avoid clipping enlarged text and reserve space for the side control. */
+main { padding-right: 48px; }
+.topbar { height: auto; min-height: 75px; flex-wrap: wrap; gap: 8px; padding-top: 12px; padding-bottom: 12px; }
+.sidebar { overflow-y: auto; }
+.brand, .nav-link, .panel-heading, .page-heading, .stat, .location-panel { overflow-wrap: anywhere; }
+.primary, .secondary, .text-link { white-space: normal; text-align: center; }
+.icon-button, .task .icon-button, .task-check { width: 44px; height: 44px; }
+.nav-link { min-height: 44px; }
+.task-actions { flex-wrap: wrap; }
+.hero-art { min-width: 0; }
+.dog-image { min-width: 0; }
+[data-large-text="true"] .stats, [data-large-text="true"] .dashboard-grid, [data-large-text="true"] .service-grid, [data-large-text="true"] .explorer { grid-template-columns: 1fr; }
+[data-large-text="true"] .hero { flex-wrap: wrap; }
+[data-large-text="true"] .hero-art { flex-basis: 140px; margin: 0 auto; }
+[data-large-text="true"] .page-heading, [data-large-text="true"] .panel-heading, [data-large-text="true"] .location-panel { flex-wrap: wrap; }
+[data-large-text="true"] .sidebar-note { display: none; }
+[data-large-text="true"] .task { flex-wrap: wrap; }
+[data-large-text="true"] .task-info { min-width: 60%; }
+[data-large-text="true"] .nav-label { margin-top: 24px; }
+[data-large-text="true"] .brand { flex-wrap: wrap; line-height: 1.2; }
+
+@media (max-width: 680px) {
+  main { padding-right: 0; padding-bottom: calc(80px + 2rem); }
+  .topbar { min-height: 56px; padding-top: 8px; padding-bottom: 8px; }
+  .access-trigger { top: auto; bottom: calc(80px + 1rem + env(safe-area-inset-bottom)); }
+  .content { padding-right: 15px; padding-bottom: 52px; }
+  .sidebar { overflow: visible; }
+  .nav-link { overflow-wrap: normal; text-align: center; }
+  .nav-link span { max-width: 100%; overflow-wrap: anywhere; }
+  .access-panel { border-radius: 0; }
+  .task .icon-button { width: 44px; }
+  [data-large-text="true"] .font-controls { grid-template-columns: 1fr auto 1fr; }
+}
+
+/* Custom controls use explicit colors rather than the browser's native button skin. */
+button { appearance: none; }
+:root[data-theme="dark"] .secondary { background: var(--soft); color: var(--ink); }
+:root[data-theme="dark"] .secondary:hover { background: var(--nav-active); }
+
+/* Reserva espaço separado para o botão flutuante do VLibras. */
+@media (min-width: 681px) { .access-trigger { top: 30%; } }
+:root { --vlibras-btn-focus-visible-outline: 3px solid #fff; }
